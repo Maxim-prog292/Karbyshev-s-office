@@ -1,0 +1,33 @@
+{
+  "roomNumber": 37,
+  "units": "metres",
+  "width": 6.03,
+  "depth": 8.18,
+  "height": 3.8,
+  "wall": 0.3,
+  "sill": 0.9,
+  "windowHeight": 2.1,
+  "doorHeight": 2.2,
+  "doorWidth": 0.85,
+  "doorOffset": 6.08,
+  "windows": [
+    {
+      "offset": 0.48,
+      "width": 1.83
+    },
+    {
+      "offset": 2.83,
+      "width": 1.81
+    },
+    {
+      "offset": 5.75,
+      "width": 1.82
+    }
+  ],
+  "verified": [
+    "width",
+    "depth",
+    "height"
+  ],
+  "openingDimensionsEstimated": true
+}

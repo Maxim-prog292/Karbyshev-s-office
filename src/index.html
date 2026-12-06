@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172421">
+  <title>Кабинет Карбышева · 3D-модель</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand-mark" aria-hidden="true">К<span>37</span></div>
+    <div><div class="eyebrow">ДМИТРИЙ КАРБЫШЕВ / МУЛЬТИМЕДИЙНАЯ ЭКСПОЗИЦИЯ</div><h1>Кабинет Карбышева</h1></div>
+    <div class="header-status"><span class="status-dot"></span>Объёмная модель <span class="version">ВЕРСИЯ 04</span></div>
+  </header>
+  <main>
+    <section class="workspace" aria-label="Интерактивная 3D-модель">
+      <div class="viewport-top"><div class="view-tabs" role="group" aria-label="Выбор ракурса">
+        <button data-view="inside" class="active">Изнутри</button><button data-view="equipment">Свет и звук</button><button data-view="cabinet">Витрина</button><button data-view="floor">Проекция</button><button data-view="orbit">Общий вид</button><button data-view="plan">План</button>
+      </div><button class="icon-btn" id="reset-view" title="Исходный ракурс" aria-label="Исходный ракурс">↺</button></div>
+      <div id="viewport"><div id="labels"></div><div id="loading">Подготовка модели…</div></div>
+      <div class="viewport-bottom"><span id="navigation-hint">Тяните, чтобы вращать · Колесо — масштаб · Правая кнопка — сдвиг</span><span class="scale-key">Единицы: метры</span></div>
+      <div class="view-options">
+        <label><input id="cutaway" type="checkbox" checked><span>Разрез</span></label>
+        <label><input id="dimensions" type="checkbox"><span>Размеры</span></label>
+        <label><input id="grid" type="checkbox"><span>Сетка 1 м</span></label>
+        <label><input id="ceiling" type="checkbox" checked><span>Потолок</span></label>
+      </div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </section>
+    <aside class="sidebar">
+      <section class="section experience-section">
+        <div class="section-kicker">ИНТЕРАКТИВНОЕ ПРОСТРАНСТВО</div><h2>Кабинет Карбышева</h2>
+        <p>Посвящён Дмитрию Михайловичу Карбышеву — военному инженеру и Герою Советского Союза.</p>
+        <div class="preset-tabs"><button data-preset="projection" class="active">Проекционный режим</button><button data-preset="day">Общий свет</button></div>
+        <div class="slider-heading"><label for="ceiling-level">Световой контур потолка</label><output id="ceiling-value" for="ceiling-level">38%</output></div>
+        <input id="ceiling-level" type="range" min="0" max="100" step="1" value="38">
+        <div class="slider-heading"><label for="blackout">Опускание жалюзи</label><output id="blackout-value">100%</output></div>
+        <input id="blackout" type="range" min="0" max="100" value="100" aria-label="Опускание жалюзи">
+        <div class="slider-ends"><span>Подняты</span><span>Опущены</span></div>
+        <label class="projection-check"><input id="projection-mode" type="checkbox" checked>Напольная проекция</label>
+        <div class="floor-controls"><button id="floor-next" type="button">Сменить кадр <span aria-hidden="true">→</span></button><span id="floor-current" aria-live="polite"></span></div>
+        <div class="sound-panel">
+          <div class="section-heading"><h3>Звук у стендов</h3><button type="button" class="sound-switch" id="zone-audio" aria-pressed="false">Включить звук</button></div>
+          <p>Включите звук и выберите, где встать. Между куполами тихо.</p>
+          <div class="listen-positions" role="group" aria-label="Положение слушателя"><button data-view="listen-history">У стенда 1</button><button data-view="listen-engineering">У стенда 2</button><button data-view="listen-center">В центре зала</button></div>
+          <p id="sound-position" aria-live="polite">Звук выключен</p>
+        </div>
+        <div class="section-heading topic-heading"><h3>На северном экране</h3></div>
+        <div class="topic-buttons"><button data-topic="history" class="active">Жизненный путь</button><button data-topic="engineering">Инженерное искусство</button></div>
+        <p id="current-topic" class="current-topic">Дмитрий Карбышев · Жизненный путь</p>
+        <button data-view="west" class="west-view">Рассмотреть два терминала <span>↗</span></button>
+        <div class="section-heading topic-heading"><h3>Прозрачная витрина</h3></div>
+        <p class="case-instruction">Нажмите на название предмета на стекле или выберите его здесь.</p>
+        <label class="screen-reader-only" for="case-item">Экспонат витрины</label>
+        <select id="case-item"><option value="">Обзор витрины</option></select>
+        <span id="case-announcement" class="screen-reader-only" aria-live="polite"></span>
+      </section>
+      <section class="section intro"><div class="section-kicker">ГЕОМЕТРИЯ ПО СХЕМЕ</div><h2>Пространство в масштабе</h2><p>Север — верхняя стена исходной схемы. Запад — левая стена.</p>
+        <div class="metrics"><div><strong id="area-metric">49,33<span> м²</span></strong><span>площадь пола</span></div><div><strong id="height-metric">3,80<span> м</span></strong><span>высота потолка</span></div></div>
+        <div class="dimension-row"><span>Внутренние размеры</span><strong id="room-dimensions">6,03 × 8,18 м</strong></div>
+        <div class="dimension-row"><span>Объём</span><strong id="volume-metric">187,44 м³</strong></div>
+      </section>
+      <section class="section plan-section"><div class="section-heading"><h3>Расстановка оборудования</h3><span>план сверху</span></div><div id="mini-plan"></div>
+        <div class="legend"><span><i style="background:#b99b6d"></i>Северный экран 4,80 × 2,70 м</span><span><i style="background:#3d494f"></i>Терминалы и сенсорная витрина</span><span><i style="background:#839da3"></i>Зона напольного проектора</span><span><i style="background:#ac876c"></i>Мягкие модули для посетителей</span><span><i style="background:#638b85;border-radius:50%"></i>Две зоны прослушивания у терминалов</span></div>
+      </section>
+      <section class="section parameters">
+        <details open><summary>Предварительные параметры <span>↕</span></summary>
+          <div class="notice"><span>≈</span><p>На плане нет размеров и высот проёмов. Их положение оценено по рисунку; значения ниже можно уточнить.</p></div>
+          <div class="field-grid">
+            <label>Толщина стен, м<input data-param="wall" aria-label="Толщина стен" type="number" value="0.30" min="0.10" max="0.80" step="0.01"></label>
+            <label>Подоконник, м<input data-param="sill" aria-label="Высота подоконника" type="number" value="0.90" min="0.10" max="2.00" step="0.05"></label>
+            <label>Высота окон, м<input data-param="windowHeight" aria-label="Высота окон" type="number" value="2.10" min="0.50" max="3.40" step="0.05"></label>
+            <label>Высота двери, м<input data-param="doorHeight" aria-label="Высота двери" type="number" value="2.20" min="1.80" max="3.50" step="0.05"></label>
+            <label>Ширина двери, м<input data-param="doorWidth" aria-label="Ширина двери" type="number" value="0.85" min="0.60" max="2.00" step="0.05"></label>
+            <label>Отступ двери, м<input data-param="doorOffset" aria-label="Отступ двери от верхней стены" type="number" value="6.08" min="0.05" max="7.50" step="0.01"></label>
+          </div>
+          <p class="field-note">Отступы отсчитываются от верхней стены схемы до начала проёма.</p>
+          <div class="opening-table"><span>Окно</span><span>Отступ, м</span><span>Ширина, м</span>
+            <strong>ОК–01</strong><input aria-label="Отступ окна 1" data-window="0" data-key="offset" type="number" min="0.05" max="7" step="0.01" value="0.48"><input aria-label="Ширина окна 1" data-window="0" data-key="width" type="number" min="0.50" max="3" step="0.01" value="1.83">
+            <strong>ОК–02</strong><input aria-label="Отступ окна 2" data-window="1" data-key="offset" type="number" min="0.05" max="7" step="0.01" value="2.83"><input aria-label="Ширина окна 2" data-window="1" data-key="width" type="number" min="0.50" max="3" step="0.01" value="1.81">
+            <strong>ОК–03</strong><input aria-label="Отступ окна 3" data-window="2" data-key="offset" type="number" min="0.05" max="7" step="0.01" value="5.75"><input aria-label="Ширина окна 3" data-window="2" data-key="width" type="number" min="0.50" max="3" step="0.01" value="1.82">
+          </div>
+          <div id="parameter-error" role="alert"></div><button id="restore-parameters" class="text-btn">Вернуть исходные параметры</button>
+        </details>
+      </section>
+      <section class="section exports"><div class="section-heading"><h3>Сохранить модель</h3><span>локально</span></div><button id="export-glb" class="primary-btn">Скачать 3D-модель <span>GLB ↗</span></button><div class="export-row"><button id="export-png">Рендер PNG</button><button id="export-json">Параметры JSON</button></div><p>GLB открывается в Blender и других 3D-редакторах. Экспортируется полный объём стен, независимо от режима разреза.</p></section>
+      <footer>Габариты — по плану и указанной высоте.<br>Отделка — по визуальным референсам.<br>Состав витрины предварительный; личная принадлежность предметов Карбышеву не утверждается.</footer>
+    </aside>
+  </main>
+  <script>/* THREE */</script>
+  <script>/* CONTROLS */</script>
+  <script>/* ASSETS */</script>
+  <script>/* EXHIBITION */</script>
+  <script>/* APP */</script>
+</body>
+</html>
